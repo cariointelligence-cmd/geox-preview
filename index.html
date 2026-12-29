@@ -23,7 +23,17 @@
         <a href="#deliverables">Deliverables</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="btn btn-navy" href="#contact">Request a Quote</a>
+      <a class="btn btn-navy header-cta" href="#contact">Request a Quote</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#industry">Surveying in Finland</a>
+        <a href="#deliverables">Deliverables</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact">Request a Quote</a>
+      </nav>
     </div>
   </header>
 
@@ -49,8 +59,8 @@
             <div class="meta-val">2829282-6</div>
           </div>
           <div class="meta-item">
-            <div class="meta-label">Project Precision</div>
-            <div class="meta-val">100% Accuracy Focus</div>
+            <div class="meta-label">Precision in completed mapping projects</div>
+            <div class="meta-val">100%</div>
           </div>
           <div class="meta-item">
             <div class="meta-label">Direct Contact</div>
@@ -234,9 +244,28 @@
     document.getElementById('inquiryForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var status = document.getElementById('formStatus');
-      status.textContent = 'Preview mode: inquiries on the live site will be delivered directly to info@geox.fi.';
+      status.textContent = 'This is a preview, so the form does not send anything. On the live site, inquiries go to info@geox.fi.';
       status.style.display = 'block';
     });
+  </script>
+<script>
+    (function () {
+      var btn = document.querySelector('.nav-toggle');
+      var nav = document.getElementById('mobile-nav');
+      if (!btn || !nav) return;
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        nav.hidden = !open;
+        btn.classList.toggle('is-open', open);
+      }
+      btn.addEventListener('click', function () {
+        setOpen(nav.hidden);
+      });
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setOpen(false); });
+      });
+    })();
   </script>
 </body>
 </html>
